@@ -107,7 +107,7 @@ export function ChatInterface() {
       <Card className="w-full max-w-2xl h-[90dvh] max-h-[800px] flex flex-col shadow-2xl shadow-primary/10">
         <CardHeader className="border-b">
           <CardTitle className="font-headline text-2xl">SPR ನಿಮ್ಮ FRIEND</CardTitle>
-          <CardDescription>ಕನ್ನಡ ಮಾತನಾಡುವ ಒಬ್ಬ ಸಹಾನುಭೂತಿಯುಳ್ಳ ಎಐ ಗೆಳೆಯ</CardDescription>
+          <CardDescription>ನನ್ನೊಂದಿಗೆ ಮಾತನಾಡಿ</CardDescription>
           <div className="pt-4">
             <Label className="text-sm font-medium">ಒಂದು ವ್ಯಕ್ತಿತ್ವವನ್ನು ಆರಿಸಿ</Label>
             <RadioGroup defaultValue="Rishi" value={persona} onValueChange={(v: Persona) => setPersona(v)} className="flex items-center gap-4 pt-2">
