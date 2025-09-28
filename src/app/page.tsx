@@ -76,7 +76,7 @@ export default function Home() {
               )}
             </CardHeader>
             <CardContent>
-              <CardTitle className="text-2xl font-headline">ವಿಕ್ರಮ್</CardTitle>
+              <CardTitle className="text-2xl font-headline">ಕೋಪಗೊಂಡ ವಿಕ್ರಮ್</CardTitle>
             </CardContent>
           </Card>
         </Link>
@@ -95,7 +95,7 @@ export default function Home() {
               )}
             </CardHeader>
             <CardContent>
-              <CardTitle className="text-2xl font-headline">ಮೀರಾ</CardTitle>
+              <CardTitle className="text-2xl font-headline">ಕೋಪಗೊಂಡ ಮೀರಾ</CardTitle>
             </CardContent>
           </Card>
         </Link>
