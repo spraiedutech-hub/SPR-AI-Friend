@@ -165,7 +165,7 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="Anu" id="anu" />
-                <Label htmlFor="anu" className="flex items-center gap-2 cursor-pointer">
+                <Label htmlFor="anu" className="flex items-center gap-2 cursor-pointer text-accent">
                   <UserCircle className="text-accent" /> ಅನು
                 </Label>
               </div>
