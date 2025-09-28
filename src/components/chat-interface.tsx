@@ -138,9 +138,15 @@ export function ChatInterface({ conversation, onNewMessage, onNewConversation }:
 
   return (
     <TooltipProvider>
-      <Card className="w-full h-full max-h-[800px] flex flex-col shadow-2xl shadow-primary/10">
+      <Card className="w-full h-full max-h-[800px] flex flex-col shadow-2xl shadow-primary/10 relative overflow-hidden">
+        <div className="absolute top-4 right-4 text-red-500/80">
+          <Heart className="h-8 w-8 animate-pulse" fill="currentColor" />
+        </div>
         <CardHeader className="border-b">
-          <CardTitle className="font-headline text-2xl">SPR ನಿಮ್ಮ FRIEND</CardTitle>
+          <CardTitle className="font-headline text-2xl flex items-center gap-2">
+            <Heart className="text-primary h-6 w-6" />
+            SPR ನಿಮ್ಮ FRIEND
+          </CardTitle>
           <CardDescription>ನನ್ನೊಂದಿಗೆ ಮಾತನಾಡಿ</CardDescription>
           <div className="pt-4 border p-4 rounded-lg mt-4 animate-pulse border-primary/50">
             <Label className="text-sm font-medium">Your friends</Label>
@@ -164,7 +170,7 @@ export function ChatInterface({ conversation, onNewMessage, onNewConversation }:
           <ScrollArea className="h-full" ref={scrollAreaRef}>
             <div className="p-4 space-y-6">
               {messages.length === 0 && (
-                 <div className="flex flex-col items-center justify-center h-full text-center text-foreground-lighter pt-20">
+                 <div className="flex flex-col items-center justify-center h-full text-center pt-20">
                     <Heart size={48} className="mb-4 text-red-500 fill-red-500 animate-pulse" />
                     <p className="text-lg font-medium text-blue-900">ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</p>
                     <p className="text-blue-900">ಒಬ್ಬ ಸ್ನೇಹಿತನನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಹಲೋ ಹೇಳಿ!</p>
