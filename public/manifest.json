@@ -1,21 +1,21 @@
 {
   "name": "SPR AI Friend",
-  "short_name": "AI Friend",
+  "short_name": "SPR AI",
   "description": "An empathetic AI friend to chat with.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#E3F2FD",
-  "theme_color": "#64B5F6",
+  "background_color": "#1A2B44",
+  "theme_color": "#1A2B44",
   "icons": [
     {
-      "src": "/icons/icon-192x192.svg",
+      "src": "/icon-192x192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml"
+      "type": "image/png"
     },
     {
-      "src": "/icons/icon-512x512.svg",
+      "src": "/icon-512x512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml"
+      "type": "image/png"
     }
   ]
 }
