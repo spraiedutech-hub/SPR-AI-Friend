@@ -3,14 +3,14 @@
     {
       "id": "rishi-avatar",
       "description": "Avatar for Rishi",
-      "imageUrl": "https://picsum.photos/seed/rishi/200/200",
-      "imageHint": "man portrait"
+      "imageUrl": "https://picsum.photos/seed/indian-man/200/200",
+      "imageHint": "indian man"
     },
     {
       "id": "anu-avatar",
       "description": "Avatar for Anu",
-      "imageUrl": "https://picsum.photos/seed/anu/200/200",
-      "imageHint": "woman portrait"
+      "imageUrl": "https://picsum.photos/seed/indian-woman/200/200",
+      "imageHint": "indian woman"
     }
   ]
 }
