@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useRef, useEffect, useTransition } from 'react';
+import { useState, useRef, useEffect, useTransition, useCallback } from 'react';
 import { useFormStatus } from 'react-dom';
 import { getAiResponse } from '@/app/actions';
 import type { Message, Persona, Conversation } from '@/lib/types';
@@ -47,8 +47,8 @@ function TypingIndicator() {
 
 interface ChatInterfaceProps {
     conversation: Conversation | null;
-    onUpdateConversation: (updates: Partial<Conversation>) => void;
-    onNewConversation: () => void;
+    onUpdateConversation: (id: string, updates: Partial<Conversation>) => void;
+    onNewConversation: (persona: Persona) => string;
     onPersonaChange: (persona: Persona) => void;
 }
 
@@ -60,6 +60,10 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
+  
+  const conversationIdRef = useRef(conversation?.id);
+  conversationIdRef.current = conversation?.id;
+
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -71,44 +75,37 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
   }, [messages]);
 
   useEffect(() => {
-    if (conversation) {
-        onUpdateConversation({ messages });
+    if (conversation?.id) {
+        onUpdateConversation(conversation.id, { messages });
     }
-  }, [messages]);
+  }, [messages, conversation?.id, onUpdateConversation]);
 
   const handlePersonaChange = (newPersona: Persona) => {
     setPersona(newPersona);
     onPersonaChange(newPersona);
-    if (conversation) {
-        onUpdateConversation({ persona: newPersona });
-    }
   }
 
   const handleFormSubmit = (formData: FormData) => {
-    if (!conversation) {
-        onNewConversation();
-        // We need to wait for the new conversation to be created and this component to re-render.
-        // A bit of a hack, but we can resubmit the form after a short delay.
-        setTimeout(() => {
-            formRef.current?.requestSubmit();
-        }, 100);
-        return;
-    }
-
     const userInput = formData.get('userInput') as string;
     if (!userInput.trim()) return;
 
+    let currentConversationId = conversationIdRef.current;
+    if (!currentConversationId) {
+        currentConversationId = onNewConversation(persona);
+    }
+    
     const newOptimisticMessage: Message = {
       id: crypto.randomUUID(),
       role: 'user',
       content: userInput,
     };
+
     setMessages(prev => [...prev, newOptimisticMessage]);
     formRef.current?.reset();
 
-    if(messages.length === 0) {
+    if(messages.length === 0 && currentConversationId) {
         const title = userInput.split(' ').slice(0,3).join(' ');
-        onUpdateConversation({ title });
+        onUpdateConversation(currentConversationId, { title });
     }
 
     startTransition(async () => {
