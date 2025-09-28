@@ -8,6 +8,8 @@ import Link from 'next/link';
 export default function Home() {
   const rishiAvatar = PlaceHolderImages.find(img => img.id === 'rishi-avatar');
   const anuAvatar = PlaceHolderImages.find(img => img.id === 'anu-avatar');
+  const vikramAvatar = PlaceHolderImages.find(img => img.id === 'vikram-avatar');
+  const meeraAvatar = PlaceHolderImages.find(img => img.id === 'meera-avatar');
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-8">
@@ -20,7 +22,7 @@ export default function Home() {
           ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯುಳ್ಳ AI ಗೆಳೆಯನನ್ನು ಆಯ್ಕೆಮಾಡಿ
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-2xl">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-5xl">
         <Link href="/chat/Rishi">
           <Card className="text-center hover:bg-card/80 transition-colors duration-300 transform hover:scale-105 cursor-pointer shadow-2xl shadow-primary/10">
             <CardHeader>
@@ -56,6 +58,44 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <CardTitle className="text-2xl font-headline">ಅನು</CardTitle>
+            </CardContent>
+          </Card>
+        </Link>
+        <Link href="/chat/Vikram">
+          <Card className="text-center hover:bg-card/80 transition-colors duration-300 transform hover:scale-105 cursor-pointer shadow-2xl shadow-destructive/20">
+            <CardHeader>
+              {vikramAvatar && (
+                 <Image
+                  src={vikramAvatar.imageUrl}
+                  alt={vikramAvatar.description}
+                  width={96}
+                  height={96}
+                  data-ai-hint={vikramAvatar.imageHint}
+                  className="mx-auto h-24 w-24 rounded-full object-cover"
+                />
+              )}
+            </CardHeader>
+            <CardContent>
+              <CardTitle className="text-2xl font-headline">ವಿಕ್ರಮ್</CardTitle>
+            </CardContent>
+          </Card>
+        </Link>
+        <Link href="/chat/Meera">
+          <Card className="text-center hover:bg-card/80 transition-colors duration-300 transform hover:scale-105 cursor-pointer shadow-2xl shadow-destructive/20">
+            <CardHeader>
+              {meeraAvatar && (
+                 <Image
+                  src={meeraAvatar.imageUrl}
+                  alt={meeraAvatar.description}
+                  width={96}
+                  height={96}
+                  data-ai-hint={meeraAvatar.imageHint}
+                  className="mx-auto h-24 w-24 rounded-full object-cover"
+                />
+              )}
+            </CardHeader>
+            <CardContent>
+              <CardTitle className="text-2xl font-headline">ಮೀರಾ</CardTitle>
             </CardContent>
           </Card>
         </Link>

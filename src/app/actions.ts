@@ -1,3 +1,4 @@
+
 'use server';
 
 import { processInputLanguage } from '@/ai/flows/process-input-language';
@@ -18,7 +19,7 @@ export async function getAiResponse(formData: FormData): Promise<AIResponse> {
   if (!userInput || userInput.trim().length === 0) {
     return { error: 'ಸಂದೇಶ ಖಾಲಿ ಇರಬಾರದು.' };
   }
-  if (!persona || !['Rishi', 'Anu'].includes(persona)) {
+  if (!persona || !['Rishi', 'Anu', 'Vikram', 'Meera'].includes(persona)) {
     return { error: 'ಅಮಾನ್ಯ ವ್ಯಕ್ತಿತ್ವವನ್ನು ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ.' };
   }
 

@@ -187,6 +187,18 @@ function HistorySidebar({ initialPersona }: { initialPersona: Persona }) {
     }
   };
 
+  const getIconColor = (persona: Persona) => {
+    switch(persona) {
+        case 'Anu':
+            return "text-accent";
+        case 'Vikram':
+        case 'Meera':
+            return "text-destructive";
+        default:
+            return "";
+    }
+  }
+
   return (
     <>
       <Sidebar side="left" collapsible="icon">
@@ -214,7 +226,7 @@ function HistorySidebar({ initialPersona }: { initialPersona: Persona }) {
                             isActive={currentConversationId === convo.id}
                             tooltip={convo.title}
                         >
-                            <UserCircle className={cn(convo.persona === 'Anu' && "text-accent")} />
+                            <UserCircle className={cn(getIconColor(convo.persona))} />
                             <span>{convo.title}</span>
                         </SidebarMenuButton>
                         <AlertDialog>

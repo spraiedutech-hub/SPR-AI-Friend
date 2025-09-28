@@ -11,6 +11,18 @@
       "description": "Avatar for Anu",
       "imageUrl": "/anu.jpg",
       "imageHint": "indian woman"
+    },
+    {
+      "id": "vikram-avatar",
+      "description": "Avatar for Vikram",
+      "imageUrl": "https://images.unsplash.com/photo-1603095432470-905b0e4645c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhbmdyeSUyMGluZGlhbiUyMG1hbnxlbnwwfHx8fDE3NTkwNzM1NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "angry indian man"
+    },
+    {
+      "id": "meera-avatar",
+      "description": "Avatar for Meera",
+      "imageUrl": "https://images.unsplash.com/photo-1717049887308-75488551cb33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YW5ncnklMjBpbmRpYW4lMjB3b21hbnxlbnwwfHx8fDE3NTkwNzM1NjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "angry indian woman"
     }
   ]
 }

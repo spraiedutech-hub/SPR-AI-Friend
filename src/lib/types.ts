@@ -1,5 +1,5 @@
 
-export type Persona = 'Rishi' | 'Anu';
+export type Persona = 'Rishi' | 'Anu' | 'Vikram' | 'Meera';
 
 export type Message = {
   id: string;

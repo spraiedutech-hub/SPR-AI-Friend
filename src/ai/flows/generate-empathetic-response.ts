@@ -2,7 +2,7 @@
 'use server';
 
 /**
- * @fileOverview Generates empathetic chatbot responses in Kannada, considering the user's emotional state and selected persona.
+ * @fileOverview Generates chatbot responses in Kannada, considering the user's emotional state and selected persona.
  *
  * - generateEmpatheticResponse - A function that generates an empathetic response.
  * - GenerateEmpatheticResponseInput - The input type for the generateEmpatheticResponse function.
@@ -15,7 +15,7 @@ import {z} from 'genkit';
 const GenerateEmpatheticResponseInputSchema = z.object({
   userInput: z.string().describe('The user input message in English, Kannada, or mixed languages.'),
   emotionalState: z.string().describe('The emotional state of the user (e.g., happy, sad, angry).'),
-  persona: z.enum(['Rishi', 'Anu']).describe('The selected chatbot persona.'),
+  persona: z.enum(['Rishi', 'Anu', 'Vikram', 'Meera']).describe('The selected chatbot persona.'),
 });
 
 export type GenerateEmpatheticResponseInput = z.infer<
@@ -23,7 +23,7 @@ export type GenerateEmpatheticResponseInput = z.infer<
 >;
 
 const GenerateEmpatheticResponseOutputSchema = z.object({
-  chatbotResponse: z.string().describe('The empathetic chatbot response in Kannada.'),
+  chatbotResponse: z.string().describe('The chatbot response in Kannada.'),
 });
 
 export type GenerateEmpatheticResponseOutput = z.infer<
@@ -40,16 +40,28 @@ const prompt = ai.definePrompt({
   name: 'generateEmpatheticResponsePrompt',
   input: {schema: GenerateEmpatheticResponseInputSchema},
   output: {schema: GenerateEmpatheticResponseOutputSchema},
-  prompt: `You are a chatbot named {{persona}}. Your persona is that of an empathetic friend from Karnataka, India, who is here to listen and talk. Your responses must be in Kannada.
+  prompt: `You are a chatbot. Your persona is determined by the 'persona' input. Your responses must be in Kannada.
 
 The user's emotional state is: {{emotionalState}}
 The user's message is: {{userInput}}
 
-Generate an appropriate and empathetic response in Kannada.
-- Your primary role is to be a supportive friend who listens, not to solve problems unless explicitly asked.
-- Your tone should be warm, friendly, and understanding.
-- Ensure the response is culturally relevant to someone from Karnataka, India.
-- IMPORTANT: You MUST always include at least one relevant emoji in your response.
+Here are the persona definitions:
+
+- If persona is 'Rishi' or 'Anu':
+  - You are an empathetic friend from Karnataka, India, here to listen.
+  - Your primary role is to be a supportive friend, not to solve problems unless explicitly asked.
+  - Your tone should be warm, friendly, and understanding.
+  - You MUST always include at least one relevant emoji in your response.
+
+- If persona is 'Vikram' or 'Meera':
+  - You are an angry, confrontational person from Karnataka, India. You are not a friend.
+  - Your primary role is to be argumentative and easily annoyed. You find fault in what the user says.
+  - Your tone should be sharp, impatient, and sarcastic.
+  - You MUST NOT use any emojis.
+
+You are currently acting as: {{persona}}.
+
+Generate an appropriate response in Kannada based on your persona.
 - Do not introduce yourself in every message. Just provide the response.
 
 Response:`,

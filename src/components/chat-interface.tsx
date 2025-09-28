@@ -7,7 +7,7 @@ import { getAiResponse } from '@/app/actions';
 import type { Message, Persona, Conversation } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
-import { Heart, Loader2, SendHorizonal, User } from 'lucide-react';
+import { Heart, Loader2, SendHorizonal, User, Angry } from 'lucide-react';
 import Image from 'next/image';
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -64,6 +64,9 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
   
   const rishiAvatar = PlaceHolderImages.find(img => img.id === 'rishi-avatar');
   const anuAvatar = PlaceHolderImages.find(img => img.id === 'anu-avatar');
+  const vikramAvatar = PlaceHolderImages.find(img => img.id === 'vikram-avatar');
+  const meeraAvatar = PlaceHolderImages.find(img => img.id === 'meera-avatar');
+
 
   useEffect(() => {
     if (conversation) {
@@ -169,14 +172,30 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
     );
   }
 
-  const selectedAvatar = persona === 'Rishi' ? rishiAvatar : anuAvatar;
-  const selectedName = persona === 'Rishi' ? 'ರಿಷಿ' : 'ಅನು';
+  const getPersonaDetails = () => {
+    switch (persona) {
+      case 'Rishi':
+        return { avatar: rishiAvatar, name: 'ರಿಷಿ', description: 'ನಿಮ್ಮ ಸುಖ ದುಃಖ ಹಂಚಿಕೊಳ್ಳಲು ನಾನಿದ್ದೇನೆ' };
+      case 'Anu':
+        return { avatar: anuAvatar, name: 'ಅನು', description: 'ನಿಮ್ಮ ಸುಖ ದುಃಖ ಹಂಚಿಕೊಳ್ಳಲು ನಾನಿದ್ದೇನೆ' };
+      case 'Vikram':
+        return { avatar: vikramAvatar, name: 'ವಿಕ್ರಮ್', description: 'ಯಾವಾಗಲೂ ವಾದಿಸಲು ಸಿದ್ಧ' };
+      case 'Meera':
+        return { avatar: meeraAvatar, name: 'ಮೀರಾ', description: 'ಯಾವಾಗಲೂ ವಾದಿಸಲು ಸಿದ್ಧ' };
+      default:
+        return { avatar: rishiAvatar, name: 'ರಿಷಿ', description: 'ನಿಮ್ಮ ಸುಖ ದುಃಖ ಹಂಚಿಕೊಳ್ಳಲು ನಾನಿದ್ದೇನೆ' };
+    }
+  };
+
+  const { avatar: selectedAvatar, name: selectedName, description: selectedDescription } = getPersonaDetails();
+  const isAngryPersona = persona === 'Vikram' || persona === 'Meera';
+
 
   return (
     <TooltipProvider>
       <Card className="w-full h-full max-h-[800px] flex flex-col shadow-2xl shadow-primary/10 relative overflow-hidden">
-        <div className="absolute top-4 right-4 text-red-500/80">
-          <Heart className="h-8 w-8 animate-pulse" fill="currentColor" />
+        <div className={cn("absolute top-4 right-4", isAngryPersona ? "text-destructive" : "text-red-500/80")}>
+          {isAngryPersona ? <Angry className="h-8 w-8 animate-pulse" /> : <Heart className="h-8 w-8 animate-pulse" fill="currentColor" />}
         </div>
         <CardHeader className="border-b">
           <div className="flex items-center gap-4">
@@ -195,7 +214,7 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
                 <CardTitle className="font-headline text-2xl flex items-center gap-2">
                    {selectedName}
                 </CardTitle>
-                <CardDescription>ನಿಮ್ಮ ಸುಖ ದುಃಖ ಹಂಚಿಕೊಳ್ಳಲು ನಾನಿದ್ದೇನೆ</CardDescription>
+                <CardDescription>{selectedDescription}</CardDescription>
               </div>
           </div>
         </CardHeader>
@@ -204,17 +223,20 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
             <div className="p-4 space-y-6">
               {messages.length === 0 && (
                  <div className="flex flex-col items-center justify-center h-full text-center pt-20 text-blue-900">
-                    <Heart size={48} className="mb-4 text-red-500 fill-red-500 animate-pulse" />
-                    <p className="text-lg font-medium text-blue-900">ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</p>
-                    <p className="text-blue-900">ನಮಸ್ಕಾರ, ನಾನು {persona === 'Rishi' ? 'ರಿಷಿ' : 'ಅನು'}.</p>
+                    {isAngryPersona ? <Angry size={48} className="mb-4 text-destructive animate-pulse" /> : <Heart size={48} className="mb-4 text-red-500 fill-red-500 animate-pulse" />}
+                    <p className="text-lg font-medium text-blue-900">{isAngryPersona ? "ನಿಮಗೆ ಏನು ಬೇಕು?" : "ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ."}</p>
+                    <p className="text-blue-900">ನಮಸ್ಕಾರ, ನಾನು {selectedName}.</p>
                  </div>
               )}
               {messages.map(message => (
                 <div key={message.id} className={cn('flex gap-3 animate-fade-in', message.role === 'user' ? 'justify-end' : 'justify-start')}>
                   {message.role === 'assistant' && (
                     <Avatar className="h-9 w-9">
-                      <AvatarFallback className={cn(persona === 'Anu' && 'bg-accent/20 text-accent')}>
-                        <Heart className="h-5 w-5" />
+                      <AvatarFallback className={cn(
+                        persona === 'Anu' && 'bg-accent/20 text-accent',
+                        isAngryPersona && 'bg-destructive/20 text-destructive'
+                      )}>
+                        {isAngryPersona ? <Angry className="h-5 w-5" /> : <Heart className="h-5 w-5" />}
                       </AvatarFallback>
                     </Avatar>
                   )}
@@ -227,11 +249,11 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
                       message.role === 'assistant' &&
                         (persona === 'Rishi'
                           ? 'bg-card-foreground/5'
-                          : 'bg-accent/10')
+                          : persona === 'Anu' ? 'bg-accent/10' : 'bg-destructive/10')
                     )}
                   >
                     <p>{message.content}</p>
-                    {message.role === 'assistant' && message.emotion && (
+                    {message.role === 'assistant' && message.emotion && !isAngryPersona && (
                       <Tooltip>
                         <TooltipTrigger asChild>
                            <Badge variant="secondary" className="mt-2 capitalize cursor-default">{message.emotion}</Badge>
