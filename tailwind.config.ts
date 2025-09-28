@@ -98,6 +98,14 @@ export default {
             transform: 'translateY(0)',
           },
         },
+        'fade-in-slow': {
+          '0%': {
+            opacity: '0',
+          },
+          '100%': {
+            opacity: '1',
+          },
+        },
         'background-pan': {
           '0%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
@@ -108,6 +116,7 @@ export default {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'fade-in': 'fade-in 0.3s ease-out',
+        'fade-in-slow': 'fade-in-slow 1s ease-out',
         'background-pan': 'background-pan 15s ease infinite',
       },
     },
