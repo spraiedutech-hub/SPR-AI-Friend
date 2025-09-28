@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { Archive, ArrowLeft, FilePlus, UserCircle } from 'lucide-react';
+import { Archive, ArrowLeft, FilePlus, Trash2, UserCircle } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
