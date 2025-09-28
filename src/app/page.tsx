@@ -1,10 +1,14 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { UserCircle } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export default function Home() {
+  const rishiAvatar = PlaceHolderImages.find(img => img.id === 'rishi-avatar');
+  const anuAvatar = PlaceHolderImages.find(img => img.id === 'anu-avatar');
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-8">
       <div className="text-center mb-12">
@@ -19,7 +23,16 @@ export default function Home() {
         <Link href="/chat/Rishi">
           <Card className="text-center hover:bg-card/80 transition-colors duration-300 transform hover:scale-105 cursor-pointer shadow-2xl shadow-primary/10">
             <CardHeader>
-              <UserCircle className="mx-auto h-24 w-24 text-primary" />
+              {rishiAvatar && (
+                <Image
+                  src={rishiAvatar.imageUrl}
+                  alt={rishiAvatar.description}
+                  width={96}
+                  height={96}
+                  data-ai-hint={rishiAvatar.imageHint}
+                  className="mx-auto h-24 w-24 rounded-full object-cover"
+                />
+              )}
             </CardHeader>
             <CardContent>
               <CardTitle className="text-2xl font-headline">ರಿಷಿ</CardTitle>
@@ -29,7 +42,16 @@ export default function Home() {
         <Link href="/chat/Anu">
           <Card className="text-center hover:bg-card/80 transition-colors duration-300 transform hover:scale-105 cursor-pointer shadow-2xl shadow-accent/10">
             <CardHeader>
-              <UserCircle className="mx-auto h-24 w-24 text-accent" />
+              {anuAvatar && (
+                 <Image
+                  src={anuAvatar.imageUrl}
+                  alt={anuAvatar.description}
+                  width={96}
+                  height={96}
+                  data-ai-hint={anuAvatar.imageHint}
+                  className="mx-auto h-24 w-24 rounded-full object-cover"
+                />
+              )}
             </CardHeader>
             <CardContent>
               <CardTitle className="text-2xl font-headline">ಅನು</CardTitle>

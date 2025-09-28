@@ -1,0 +1,16 @@
+{
+  "placeholderImages": [
+    {
+      "id": "rishi-avatar",
+      "description": "Avatar for Rishi",
+      "imageUrl": "https://picsum.photos/seed/rishi/200/200",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "anu-avatar",
+      "description": "Avatar for Anu",
+      "imageUrl": "https://picsum.photos/seed/anu/200/200",
+      "imageHint": "woman portrait"
+    }
+  ]
+}
