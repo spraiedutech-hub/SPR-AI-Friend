@@ -179,9 +179,9 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
       case 'Anu':
         return { avatar: anuAvatar, name: 'ಅನು', description: 'ನಿಮ್ಮ ಸುಖ ದುಃಖ ಹಂಚಿಕೊಳ್ಳಲು ನಾನಿದ್ದೇನೆ' };
       case 'Vikram':
-        return { avatar: vikramAvatar, name: 'ವಿಕ್ರಮ್', description: 'ಯಾವಾಗಲೂ ವಾದಿಸಲು ಸಿದ್ಧ' };
+        return { avatar: vikramAvatar, name: 'ವಿಕ್ರಮ್', description: 'ಕೋಪಗೊಂಡ ಮತ್ತು ಯಾವಾಗಲೂ ವಾದಿಸಲು ಸಿದ್ಧ' };
       case 'Meera':
-        return { avatar: meeraAvatar, name: 'ಮೀರಾ', description: 'ಯಾವಾಗಲೂ ವಾದಿಸಲು ಸಿದ್ಧ' };
+        return { avatar: meeraAvatar, name: 'ಮೀರಾ', description: 'ಕೋಪಗೊಂಡ ಮತ್ತು ಯಾವಾಗಲೂ ವಾದಿಸಲು ಸಿದ್ಧ' };
       default:
         return { avatar: rishiAvatar, name: 'ರಿಷಿ', description: 'ನಿಮ್ಮ ಸುಖ ದುಃಖ ಹಂಚಿಕೊಳ್ಳಲು ನಾನಿದ್ದೇನೆ' };
     }
