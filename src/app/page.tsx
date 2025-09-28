@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-8">
       <div className="text-center mb-12">
-        <Heart className="mx-auto h-12 w-12 text-red-500 fill-red-500 mb-4" />
+        <Heart className="mx-auto h-12 w-12 text-red-500 fill-red-500 mb-4 animate-pulse" />
         <h1 className="text-4xl font-bold font-headline tracking-tight text-white mb-2">
           ನಿಮ್ಮ SPR AI FRIEND, ಸ್ವಾಗತ
         </h1>
