@@ -47,13 +47,14 @@ function TypingIndicator() {
 
 interface ChatInterfaceProps {
     conversation: Conversation | null;
-    onNewMessage: (title: string) => void;
+    onUpdateConversation: (updates: Partial<Conversation>) => void;
     onNewConversation: () => void;
+    onPersonaChange: (persona: Persona) => void;
 }
 
-export function ChatInterface({ conversation, onNewMessage, onNewConversation }: ChatInterfaceProps) {
+export function ChatInterface({ conversation, onUpdateConversation, onNewConversation, onPersonaChange }: ChatInterfaceProps) {
   const [messages, setMessages] = useState<Message[]>(conversation?.messages || []);
-  const [persona, setPersona] = useState<Persona>('Rishi');
+  const [persona, setPersona] = useState<Persona>(conversation?.persona || 'Rishi');
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -71,12 +72,17 @@ export function ChatInterface({ conversation, onNewMessage, onNewConversation }:
 
   useEffect(() => {
     if (conversation) {
-        const updatedConversation = {...conversation, messages: messages};
-        const storedConversations = JSON.parse(localStorage.getItem('chatHistory') || '[]');
-        const updatedConversations = storedConversations.map((c: Conversation) => c.id === conversation.id ? updatedConversation : c);
-        localStorage.setItem('chatHistory', JSON.stringify(updatedConversations));
+        onUpdateConversation({ messages });
     }
-  }, [messages, conversation]);
+  }, [messages]);
+
+  const handlePersonaChange = (newPersona: Persona) => {
+    setPersona(newPersona);
+    onPersonaChange(newPersona);
+    if (conversation) {
+        onUpdateConversation({ persona: newPersona });
+    }
+  }
 
   const handleFormSubmit = (formData: FormData) => {
     if (!conversation) {
@@ -102,7 +108,7 @@ export function ChatInterface({ conversation, onNewMessage, onNewConversation }:
 
     if(messages.length === 0) {
         const title = userInput.split(' ').slice(0,3).join(' ');
-        onNewMessage(title);
+        onUpdateConversation({ title });
     }
 
     startTransition(async () => {
@@ -111,7 +117,7 @@ export function ChatInterface({ conversation, onNewMessage, onNewConversation }:
         toast({
           variant: 'destructive',
           title: 'ಕ್ಷಮಿಸಿ, ದೋಷ ಕಂಡುಬಂದಿದೆ',
-          description: result.error,
+          description: "ನಿಮ್ಮ ಸ್ನೇಹಿತ ಸದ್ಯಕ್ಕೆ ಲಭ്യമಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
         });
         setMessages(prev => prev.filter(m => m.id !== newOptimisticMessage.id)); // Remove optimistic message on error
       } else if (result.chatbotResponse) {
@@ -150,7 +156,7 @@ export function ChatInterface({ conversation, onNewMessage, onNewConversation }:
           <CardDescription>ನಿಮ್ಮ ಸುಖ ದುಃಖ ಹಂಚಿಕೊಳ್ಳಲು ನಾನಿದ್ದೇನೆ</CardDescription>
           <div className="pt-4 border p-4 rounded-lg mt-4 animate-pulse border-primary/50">
             <Label className="text-sm font-medium">Your friends</Label>
-            <RadioGroup defaultValue="Rishi" value={persona} onValueChange={(v: Persona) => setPersona(v)} className="flex items-center gap-4 pt-2">
+            <RadioGroup value={persona} onValueChange={handlePersonaChange} className="flex items-center gap-4 pt-2">
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="Rishi" id="rishi" />
                 <Label htmlFor="rishi" className="flex items-center gap-2 cursor-pointer">

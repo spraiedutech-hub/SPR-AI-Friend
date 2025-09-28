@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Archive, FilePlus, MessageSquare, Trash2 } from 'lucide-react';
+import { Archive, FilePlus, MessageSquare, Trash2, UserCircle } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -17,7 +17,7 @@ import {
   SidebarMenuAction,
 } from '@/components/ui/sidebar';
 import { ChatInterface } from './chat-interface';
-import { type Conversation } from '@/lib/types';
+import { type Conversation, type Persona } from '@/lib/types';
 import { Button } from './ui/button';
 import {
   AlertDialog,
@@ -32,10 +32,12 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useSidebar } from '@/components/ui/sidebar';
+import { cn } from '@/lib/utils';
 
 function HistorySidebar() {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
+  const [currentPersona, setCurrentPersona] = useState<Persona>('Rishi');
   const [isClient, setIsClient] = useState(false);
   const isMobile = useIsMobile();
   const { setOpenMobile } = useSidebar();
@@ -50,9 +52,15 @@ function HistorySidebar() {
       const currentId = localStorage.getItem('currentConversationId');
       if (currentId && parsed.some(c => c.id === currentId)) {
         setCurrentConversationId(currentId);
+        const currentConvo = parsed.find(c => c.id === currentId);
+        if (currentConvo) {
+            setCurrentPersona(currentConvo.persona);
+        }
       } else if (parsed.length > 0) {
-        setCurrentConversationId(parsed[0].id);
-        localStorage.setItem('currentConversationId', parsed[0].id);
+        const firstConvo = parsed[0];
+        setCurrentConversationId(firstConvo.id);
+        setCurrentPersona(firstConvo.persona);
+        localStorage.setItem('currentConversationId', firstConvo.id);
       }
     }
   }, []);
@@ -72,6 +80,7 @@ function HistorySidebar() {
       id: crypto.randomUUID(),
       title: 'New Chat',
       messages: [],
+      persona: currentPersona, // Use the current persona for new chats
       createdAt: Date.now(),
     };
     setConversations(prev => [newConversation, ...prev]);
@@ -82,7 +91,11 @@ function HistorySidebar() {
   };
 
   const selectConversation = (id: string) => {
-    setCurrentConversationId(id);
+    const conversation = conversations.find(c => c.id === id);
+    if (conversation) {
+        setCurrentConversationId(id);
+        setCurrentPersona(conversation.persona);
+    }
     if(isMobile) {
         setOpenMobile(false);
     }
@@ -94,8 +107,9 @@ function HistorySidebar() {
     if (currentConversationId === id) {
         const remainingConversations = conversations.filter(c => c.id !== id);
         if (remainingConversations.length > 0) {
-            const nextId = remainingConversations.sort((a, b) => b.createdAt - a.createdAt)[0].id;
-            setCurrentConversationId(nextId);
+            const nextConvo = remainingConversations.sort((a, b) => b.createdAt - a.createdAt)[0];
+            setCurrentConversationId(nextConvo.id);
+            setCurrentPersona(nextConvo.persona);
         } else {
             setCurrentConversationId(null);
             createNewChat();
@@ -111,10 +125,10 @@ function HistorySidebar() {
     createNewChat();
   }
 
-  const updateConversationTitle = (id: string, title: string) => {
-    setConversations(prev => prev.map(c => c.id === id ? {...c, title} : c));
+  const updateConversation = (id: string, updates: Partial<Conversation>) => {
+    setConversations(prev => prev.map(c => c.id === id ? {...c, ...updates} : c));
   }
-
+  
   const getConversation = (id: string | null) => {
     if (!id) return null;
     return conversations.find(c => c.id === id) || null;
@@ -144,7 +158,7 @@ function HistorySidebar() {
                             isActive={currentConversationId === convo.id}
                             tooltip={convo.title}
                         >
-                            <MessageSquare />
+                            <UserCircle className={cn(convo.persona === 'Anu' && "text-accent")} />
                             <span>{convo.title}</span>
                         </SidebarMenuButton>
                         <AlertDialog>
@@ -198,8 +212,9 @@ function HistorySidebar() {
         <ChatInterface 
             key={currentConversationId}
             conversation={getConversation(currentConversationId)}
-            onNewMessage={(title) => currentConversationId && updateConversationTitle(currentConversationId, title)}
+            onUpdateConversation={(updates) => currentConversationId && updateConversation(currentConversationId, updates)}
             onNewConversation={createNewChat}
+            onPersonaChange={setCurrentPersona}
         />
       </SidebarInset>
     </>
