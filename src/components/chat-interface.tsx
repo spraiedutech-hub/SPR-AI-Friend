@@ -147,7 +147,7 @@ export function ChatInterface({ conversation, onNewMessage, onNewConversation }:
             <Heart className="text-primary h-6 w-6" />
             SPR ನಿಮ್ಮ FRIEND
           </CardTitle>
-          <CardDescription>ನನ್ನೊಂದಿಗೆ ಮಾತನಾಡಿ</CardDescription>
+          <CardDescription>ನಿಮ್ಮ ಸುಖ ದುಃಖ ಹಂಚಿಕೊಳ್ಳಲು ನಾನಿದ್ದೇನೆ</CardDescription>
           <div className="pt-4 border p-4 rounded-lg mt-4 animate-pulse border-primary/50">
             <Label className="text-sm font-medium">Your friends</Label>
             <RadioGroup defaultValue="Rishi" value={persona} onValueChange={(v: Persona) => setPersona(v)} className="flex items-center gap-4 pt-2">
