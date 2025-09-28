@@ -110,7 +110,7 @@ export function ChatInterface({ conversation, onNewMessage, onNewConversation }:
       if (result.error) {
         toast({
           variant: 'destructive',
-          title: 'ಒಂದು ದೋಷ ಕಂಡುಬಂದಿದೆ',
+          title: 'ಕ್ಷಮಿಸಿ, ದೋಷ ಕಂಡುಬಂದಿದೆ',
           description: result.error,
         });
         setMessages(prev => prev.filter(m => m.id !== newOptimisticMessage.id)); // Remove optimistic message on error

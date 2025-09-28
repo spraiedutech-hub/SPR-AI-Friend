@@ -53,7 +53,7 @@ export async function getAiResponse(formData: FormData): Promise<AIResponse> {
   } catch (e) {
     console.error('AI action error:', e);
     return {
-      error: 'ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ರಚಿಸುವಾಗ ದೋಷ ಕಂಡುಬಂದಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      error: 'ನಿಮ್ಮ ಸ್ನೇಹಿತ ಸದ್ಯಕ್ಕೆ ಲಭ്യമಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     };
   }
 }
