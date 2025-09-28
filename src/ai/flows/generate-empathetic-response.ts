@@ -47,7 +47,7 @@ const prompt = ai.definePrompt({
 
   Generate an appropriate and empathetic chatbot response in Kannada, considering the user's emotional state and your persona.
   Ensure the response is culturally relevant and sensitive.
-  Response:`, // Removed handlebar braces from the end of the prompt
+  Response:`,
 });
 
 const generateEmpatheticResponseFlow = ai.defineFlow(
