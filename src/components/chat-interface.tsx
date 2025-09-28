@@ -145,7 +145,7 @@ export function ChatInterface() {
                       </AvatarFallback>
                     </Avatar>
                   )}
-                  <div className={cn('max-w-[75%] rounded-2xl p-3 text-sm whitespace-pre-wrap', message.role === 'user' ? 'bg-primary text-primary-foreground rounded-br-none' : 'bg-card-foreground/5 text-card-foreground rounded-bl-none')}>
+                  <div className={cn('max-w-[75%] rounded-2xl p-3 text-sm whitespace-pre-wrap', message.role === 'user' ? 'bg-primary text-primary-foreground rounded-br-none' : 'bg-card-foreground/5 text-blue-900 rounded-bl-none')}>
                     <p>{message.content}</p>
                     {message.role === 'assistant' && message.emotion && (
                       <Tooltip>
