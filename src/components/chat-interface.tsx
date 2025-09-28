@@ -131,7 +131,7 @@ export function ChatInterface() {
             <div className="p-4 space-y-6">
               {messages.length === 0 && (
                  <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground pt-20">
-                    <Heart size={48} className="mb-4 text-destructive/50 fill-destructive/20" />
+                    <Heart size={48} className="mb-4 text-destructive/50 fill-destructive/20 animate-pulse" />
                     <p className="text-lg font-medium">Your empathetic journey starts here.</p>
                     <p>Select a persona and say hello!</p>
                  </div>
