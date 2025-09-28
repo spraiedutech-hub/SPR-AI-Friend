@@ -191,6 +191,7 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
                 />
               )}
               <div>
+                 <CardTitle className="text-sm font-medium text-primary">SPR AI</CardTitle>
                 <CardTitle className="font-headline text-2xl flex items-center gap-2">
                    {selectedName}
                 </CardTitle>
@@ -271,5 +272,7 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
     </TooltipProvider>
   );
 }
+
+    
 
     
