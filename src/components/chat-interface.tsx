@@ -133,7 +133,7 @@ export function ChatInterface() {
                  <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground pt-20">
                     <Heart size={48} className="mb-4 text-destructive/50 fill-destructive/20 animate-pulse" />
                     <p className="text-lg font-medium">ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</p>
-                    <p>ಒಂದು ವ್ಯಕ್ತಿತ್ವವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಹಲೋ ಹೇಳಿ!</p>
+                    <p>ಒಬ್ಬ ಸ್ನೇಹಿತನನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಹಲೋ ಹೇಳಿ!</p>
                  </div>
               )}
               {messages.map(message => (
