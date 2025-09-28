@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useRef, useEffect, useTransition, useCallback } from 'react';
+import { useState, useRef, useEffect, useTransition } from 'react';
 import { useFormStatus } from 'react-dom';
 import { getAiResponse } from '@/app/actions';
 import type { Message, Persona, Conversation } from '@/lib/types';
@@ -53,16 +53,23 @@ interface ChatInterfaceProps {
 }
 
 export function ChatInterface({ conversation, onUpdateConversation, onNewConversation, onPersonaChange }: ChatInterfaceProps) {
-  const [messages, setMessages] = useState<Message[]>(conversation?.messages || []);
-  const [persona, setPersona] = useState<Persona>(conversation?.persona || 'Rishi');
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [persona, setPersona] = useState<Persona>('Rishi');
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
   
-  const conversationIdRef = useRef(conversation?.id);
-  conversationIdRef.current = conversation?.id;
+  useEffect(() => {
+    if (conversation) {
+      setMessages(conversation.messages);
+      setPersona(conversation.persona);
+    } else {
+      setMessages([]);
+      setPersona('Rishi');
+    }
+  }, [conversation]);
 
 
   useEffect(() => {
@@ -74,11 +81,6 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
     }
   }, [messages]);
 
-  useEffect(() => {
-    if (conversation?.id) {
-        onUpdateConversation(conversation.id, { messages });
-    }
-  }, [messages, conversation?.id, onUpdateConversation]);
 
   const handlePersonaChange = (newPersona: Persona) => {
     setPersona(newPersona);
@@ -89,7 +91,7 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
     const userInput = formData.get('userInput') as string;
     if (!userInput.trim()) return;
 
-    let currentConversationId = conversationIdRef.current;
+    let currentConversationId = conversation?.id;
     if (!currentConversationId) {
         currentConversationId = onNewConversation(persona);
     }
@@ -99,24 +101,32 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
       role: 'user',
       content: userInput,
     };
-
-    setMessages(prev => [...prev, newOptimisticMessage]);
-    formRef.current?.reset();
+    
+    const newMessages = [...messages, newOptimisticMessage];
+    setMessages(newMessages);
 
     if(messages.length === 0 && currentConversationId) {
         const title = userInput.split(' ').slice(0,3).join(' ');
-        onUpdateConversation(currentConversationId, { title });
+        onUpdateConversation(currentConversationId, { title, messages: newMessages });
+    } else if (currentConversationId) {
+        onUpdateConversation(currentConversationId, { messages: newMessages });
     }
+
+    formRef.current?.reset();
+
 
     startTransition(async () => {
       const result = await getAiResponse(formData);
+      
+      let finalMessages: Message[];
+
       if (result.error) {
         toast({
           variant: 'destructive',
           title: 'ಕ್ಷಮಿಸಿ, ದೋಷ ಕಂಡುಬಂದಿದೆ',
           description: "ನಿಮ್ಮ ಸ್ನೇಹಿತ ಸದ್ಯಕ್ಕೆ ಲಭ്യമಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
         });
-        setMessages(prev => prev.filter(m => m.id !== newOptimisticMessage.id)); // Remove optimistic message on error
+        finalMessages = messages; // Revert to original messages on error
       } else if (result.chatbotResponse) {
         const aiMessage: Message = {
           id: crypto.randomUUID(),
@@ -124,10 +134,14 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
           content: result.chatbotResponse,
           emotion: result.emotion,
         };
-        setMessages(prev => {
-            const newMessages = [...prev.filter(m => m.id !== newOptimisticMessage.id), newOptimisticMessage, aiMessage];
-            return newMessages;
-        });
+        finalMessages = [...messages, newOptimisticMessage, aiMessage];
+      } else {
+        finalMessages = messages;
+      }
+      
+      setMessages(finalMessages);
+      if (currentConversationId) {
+        onUpdateConversation(currentConversationId, { messages: finalMessages });
       }
     });
   };
@@ -138,6 +152,18 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
       formRef.current?.requestSubmit();
     }
   };
+  
+  if (!conversation) {
+    return (
+        <Card className="w-full h-full max-h-[800px] flex flex-col items-center justify-center shadow-2xl shadow-primary/10 relative overflow-hidden">
+            <div className="flex flex-col items-center justify-center h-full text-center pt-20 text-blue-900">
+                <Heart size={48} className="mb-4 text-red-500 fill-red-500 animate-pulse" />
+                <p className="text-lg font-medium text-blue-900">ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</p>
+                <p className="text-blue-900">ಚಾಟ್ ಪ್ರಾರಂಭಿಸಲು ದಯವಿಟ್ಟು ಸಂಭಾಷಣೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.</p>
+            </div>
+        </Card>
+    );
+  }
 
   return (
     <TooltipProvider>

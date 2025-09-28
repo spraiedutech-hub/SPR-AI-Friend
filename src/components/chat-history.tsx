@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { Archive, FilePlus, MessageSquare, Trash2, UserCircle } from 'lucide-react';
+import { Archive, ArrowLeft, FilePlus, UserCircle } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -33,46 +33,54 @@ import {
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useSidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
+import { useRouter } from 'next/navigation';
 
-function HistorySidebar() {
+function HistorySidebar({ initialPersona }: { initialPersona: Persona }) {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
-  const [currentPersona, setCurrentPersona] = useState<Persona>('Rishi');
+  const [currentPersona, setCurrentPersona] = useState<Persona>(initialPersona);
   const [isClient, setIsClient] = useState(false);
   const isMobile = useIsMobile();
   const { setOpenMobile } = useSidebar();
+  const router = useRouter();
 
 
   useEffect(() => {
     setIsClient(true);
+    let loadedConvos: Conversation[] = [];
     try {
         const storedConversations = localStorage.getItem('chatHistory');
         if (storedConversations) {
-        const parsed = JSON.parse(storedConversations) as Conversation[];
-        const sorted = parsed.sort((a,b) => b.createdAt - a.createdAt);
-        setConversations(sorted);
-
-        const currentId = localStorage.getItem('currentConversationId');
-        const currentConvo = sorted.find(c => c.id === currentId);
-
-        if (currentConvo) {
-            setCurrentConversationId(currentConvo.id);
-            setCurrentPersona(currentConvo.persona);
-        } else if (sorted.length > 0) {
-            const firstConvo = sorted[0];
-            setCurrentConversationId(firstConvo.id);
-            setCurrentPersona(firstConvo.persona);
-            localStorage.setItem('currentConversationId', firstConvo.id);
-        }
+          const parsed = JSON.parse(storedConversations) as Conversation[];
+          loadedConvos = parsed.sort((a,b) => b.createdAt - a.createdAt);
+          setConversations(loadedConvos);
         }
     } catch (e) {
         console.error("Failed to parse chat history from localStorage", e);
         localStorage.removeItem('chatHistory');
-        localStorage.removeItem('currentConversationId');
     }
-  }, []);
+    
+    // If no conversation exists, create one with the initial persona
+    if(loadedConvos.length === 0) {
+        createNewChat(initialPersona);
+    } else {
+        const currentId = localStorage.getItem('currentConversationId');
+        const currentConvo = loadedConvos.find(c => c.id === currentId);
 
-  const persistConversations = (convos: Conversation[], currentId: string | null) => {
+        if (currentConvo) {
+            setCurrentConversationId(currentConvo.id);
+            setCurrentPersona(currentConvo.persona);
+        } else {
+            const firstConvo = loadedConvos[0];
+            setCurrentConversationId(firstConvo.id);
+            setCurrentPersona(firstConvo.persona);
+            localStorage.setItem('currentConversationId', firstConvo.id);
+        }
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialPersona]);
+
+  const persistState = (convos: Conversation[], currentId: string | null) => {
     const sorted = convos.sort((a,b) => b.createdAt - a.createdAt);
     localStorage.setItem('chatHistory', JSON.stringify(sorted));
     if (currentId) {
@@ -82,7 +90,7 @@ function HistorySidebar() {
     }
   };
 
-  const createNewChat = (persona: Persona = 'Rishi') => {
+  const createNewChat = (persona: Persona) => {
     const newConversation: Conversation = {
       id: crypto.randomUUID(),
       title: 'New Chat',
@@ -93,7 +101,7 @@ function HistorySidebar() {
     
     setConversations(prev => {
         const newConvos = [newConversation, ...prev];
-        persistConversations(newConvos, newConversation.id);
+        persistState(newConvos, newConversation.id);
         return newConvos;
     });
 
@@ -111,7 +119,7 @@ function HistorySidebar() {
     if (conversation) {
         setCurrentConversationId(id);
         setCurrentPersona(conversation.persona);
-        localStorage.setItem('currentConversationId', id);
+        persistState(conversations, id);
     }
     if(isMobile) {
         setOpenMobile(false);
@@ -129,30 +137,29 @@ function HistorySidebar() {
         if (nextConvo) {
             setCurrentConversationId(nextConvo.id);
             setCurrentPersona(nextConvo.persona);
-            persistConversations(newConversations, nextConvo.id);
+            persistState(newConversations, nextConvo.id);
         } else {
             setCurrentConversationId(null);
             setCurrentPersona('Rishi');
-            persistConversations(newConversations, null);
-            createNewChat();
+            persistState(newConversations, null);
+            createNewChat('Rishi');
         }
     } else {
-        persistConversations(newConversations, currentConversationId);
+        persistState(newConversations, currentConversationId);
     }
   }
 
   const clearHistory = () => {
     setConversations([]);
     setCurrentConversationId(null);
-    localStorage.removeItem('chatHistory');
-    localStorage.removeItem('currentConversationId');
-    createNewChat();
+    persistState([], null);
+    createNewChat(currentPersona);
   }
 
   const updateConversation = useCallback((id: string, updates: Partial<Conversation>) => {
     setConversations(prev => {
         const newConvos = prev.map(c => c.id === id ? {...c, ...updates} : c);
-        persistConversations(newConvos, id);
+        persistState(newConvos, id);
         return newConvos;
     });
   }, []);
@@ -164,9 +171,10 @@ function HistorySidebar() {
 
   const handlePersonaForNewChat = (persona: Persona) => {
     setCurrentPersona(persona);
-    if (!currentConversationId || conversations.find(c => c.id === currentConversationId)?.messages.length > 0) {
+    const currentConvo = getConversation(currentConversationId);
+    if (!currentConvo || currentConvo.messages.length > 0) {
       createNewChat(persona);
-    } else {
+    } else if (currentConversationId) {
       updateConversation(currentConversationId, { persona });
     }
   };
@@ -174,7 +182,10 @@ function HistorySidebar() {
   return (
     <>
       <Sidebar side="left" collapsible="icon">
-        <SidebarHeader>
+        <SidebarHeader className="flex items-center justify-between">
+            <Button variant="ghost" onClick={() => router.push('/')} className="gap-2">
+                <ArrowLeft /> Back
+            </Button>
           <SidebarTrigger />
         </SidebarHeader>
         <SidebarContent className="p-2">
@@ -258,10 +269,10 @@ function HistorySidebar() {
   );
 }
 
-export function ChatHistory() {
+export function ChatHistory({ initialPersona }: { initialPersona: Persona }) {
     return (
         <SidebarProvider>
-            <HistorySidebar />
+            <HistorySidebar initialPersona={initialPersona} />
         </SidebarProvider>
     )
 }
