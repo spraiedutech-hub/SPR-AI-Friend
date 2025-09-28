@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { Archive, ArrowLeft, FilePlus, Trash2, UserCircle } from 'lucide-react';
+import { Archive, ArrowLeft, FilePlus, UserCircle, Trash2 } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -60,22 +60,26 @@ function HistorySidebar({ initialPersona }: { initialPersona: Persona }) {
         localStorage.removeItem('chatHistory');
     }
     
-    // If no conversation exists, create one with the initial persona
-    if(loadedConvos.length === 0) {
-        createNewChat(initialPersona);
-    } else {
-        const currentId = localStorage.getItem('currentConversationId');
-        const currentConvo = loadedConvos.find(c => c.id === currentId);
-
-        if (currentConvo) {
-            setCurrentConversationId(currentConvo.id);
-            setCurrentPersona(currentConvo.persona);
-        } else {
-            const firstConvo = loadedConvos[0];
-            setCurrentConversationId(firstConvo.id);
-            setCurrentPersona(firstConvo.persona);
-            localStorage.setItem('currentConversationId', firstConvo.id);
-        }
+    // The user has navigated to a persona, we should respect that choice.
+    // We will create a new chat for this persona if no messages have been sent.
+    const lastId = localStorage.getItem('currentConversationId');
+    const lastConvo = loadedConvos.find(c => c.id === lastId);
+    
+    if (lastConvo && lastConvo.persona === initialPersona && lastConvo.messages.length > 0) {
+      setCurrentConversationId(lastConvo.id);
+      setCurrentPersona(lastConvo.persona);
+    } else if (lastConvo && lastConvo.messages.length === 0) {
+      // Last conversation was empty, let's just switch its persona.
+      const updatedConvo = { ...lastConvo, persona: initialPersona, title: 'New Chat' };
+      const otherConvos = loadedConvos.filter(c => c.id !== lastId);
+      const newConvos = [updatedConvo, ...otherConvos];
+      setConversations(newConvos);
+      setCurrentConversationId(updatedConvo.id);
+      setCurrentPersona(updatedConvo.persona);
+      persistState(newConvos, updatedConvo.id);
+    }
+    else {
+      createNewChat(initialPersona);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialPersona]);
@@ -100,7 +104,7 @@ function HistorySidebar({ initialPersona }: { initialPersona: Persona }) {
     };
     
     setConversations(prev => {
-        const newConvos = [newConversation, ...prev];
+        const newConvos = [newConversation, ...prev.filter(c => c.messages.length > 0)]; // Don't keep old empty chats
         persistState(newConvos, newConversation.id);
         return newConvos;
     });
@@ -120,6 +124,8 @@ function HistorySidebar({ initialPersona }: { initialPersona: Persona }) {
         setCurrentConversationId(id);
         setCurrentPersona(conversation.persona);
         persistState(conversations, id);
+        // Also update URL to reflect the persona of the selected chat
+        router.replace(`/chat/${conversation.persona}`, { scroll: false });
     }
     if(isMobile) {
         setOpenMobile(false);
@@ -135,14 +141,13 @@ function HistorySidebar({ initialPersona }: { initialPersona: Persona }) {
     if (currentConversationId === id) {
         const nextConvo = newConversations.length > 0 ? newConversations[0] : null;
         if (nextConvo) {
-            setCurrentConversationId(nextConvo.id);
-            setCurrentPersona(nextConvo.persona);
-            persistState(newConversations, nextConvo.id);
+            selectConversation(nextConvo.id)
         } else {
             setCurrentConversationId(null);
             setCurrentPersona('Rishi');
             persistState(newConversations, null);
             createNewChat('Rishi');
+            router.replace('/chat/Rishi', { scroll: false });
         }
     } else {
         persistState(newConversations, currentConversationId);
@@ -173,9 +178,12 @@ function HistorySidebar({ initialPersona }: { initialPersona: Persona }) {
     setCurrentPersona(persona);
     const currentConvo = getConversation(currentConversationId);
     if (!currentConvo || currentConvo.messages.length > 0) {
-      createNewChat(persona);
+      const newId = createNewChat(persona);
+      router.push(`/chat/${persona}`);
+
     } else if (currentConversationId) {
       updateConversation(currentConversationId, { persona });
+      router.replace(`/chat/${persona}`, { scroll: false });
     }
   };
 
