@@ -6,7 +6,7 @@ import { getAiResponse } from '@/app/actions';
 import type { Message, Persona } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
-import { Bot, Loader2, SendHorizonal, User, UserCircle } from 'lucide-react';
+import { Bot, Heart, Loader2, SendHorizonal, User, UserCircle } from 'lucide-react';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -131,7 +131,7 @@ export function ChatInterface() {
             <div className="p-4 space-y-6">
               {messages.length === 0 && (
                  <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground pt-20">
-                    <Bot size={48} className="mb-4 text-primary/50" />
+                    <Heart size={48} className="mb-4 text-primary/50" />
                     <p className="text-lg font-medium">Your empathetic journey starts here.</p>
                     <p>Select a persona and say hello!</p>
                  </div>
