@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'ಎಸ್‌ಪಿಆರ್ ಎಐ ಗೆಳೆಯ',
+  title: 'ನಿಮ್ಮ SPR AI FRIEND, ಸ್ವಾಗತ',
   description: 'ಚಾಟ್ ಮಾಡಲು ಒಬ್ಬ ಸಹಾನುಭೂತಿಯುಳ್ಳ ಎಐ ಗೆಳೆಯ.',
   manifest: '/manifest.json',
 };
