@@ -166,14 +166,14 @@ export function ChatInterface({ conversation, onNewMessage, onNewConversation }:
             </RadioGroup>
           </div>
         </CardHeader>
-        <CardContent className="flex-1 overflow-hidden p-0 bg-white">
+        <CardContent className="flex-1 overflow-hidden p-0 bg-white/80">
           <ScrollArea className="h-full" ref={scrollAreaRef}>
             <div className="p-4 space-y-6">
               {messages.length === 0 && (
                  <div className="flex flex-col items-center justify-center h-full text-center pt-20 text-blue-900">
                     <Heart size={48} className="mb-4 text-red-500 fill-red-500 animate-pulse" />
                     <p className="text-lg font-medium text-blue-900">ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</p>
-                    <p className="text-blue-900">ಒಬ್ಬ ಸ್ನೇಹಿತನನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಹಲೋ ಹೇಳಿ!</p>
+                    <p className="text-blue-900">ನಮಸ್ಕಾರ, ನಾನು {persona}.</p>
                  </div>
               )}
               {messages.map(message => (
