@@ -16,23 +16,23 @@ export async function getAiResponse(formData: FormData): Promise<AIResponse> {
   const persona = formData.get('persona') as Persona;
 
   if (!userInput || userInput.trim().length === 0) {
-    return { error: 'Message cannot be empty.' };
+    return { error: 'ಸಂದೇಶ ಖಾಲಿ ಇರಬಾರದು.' };
   }
   if (!persona || !['Rishi', 'Anu'].includes(persona)) {
-    return { error: 'Invalid persona selected.' };
+    return { error: 'ಅಮಾನ್ಯ ವ್ಯಕ್ತಿತ್ವವನ್ನು ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ.' };
   }
 
   try {
     const processedLanguageResult = await processInputLanguage({ userInput });
     if (!processedLanguageResult?.processedInput) {
       console.error('Language processing failed:', processedLanguageResult);
-      throw new Error('Could not process input language.');
+      throw new Error('ಇನ್‌ಪುಟ್ ಭಾಷೆಯನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.');
     }
     
     const emotionResult = await analyzeUserEmotion({ message: processedLanguageResult.processedInput });
     if (!emotionResult?.emotion) {
       console.error('Emotion analysis failed:', emotionResult);
-      throw new Error('Could not analyze user emotion.');
+      throw new Error('ಬಳಕೆದಾರರ ಭಾವನೆಯನ್ನು ವಿಶ್ಲೇಷಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.');
     }
     const { emotion } = emotionResult;
 
@@ -43,7 +43,7 @@ export async function getAiResponse(formData: FormData): Promise<AIResponse> {
     });
     if (!empatheticResponseResult?.chatbotResponse) {
       console.error('Response generation failed:', empatheticResponseResult);
-      throw new Error('Could not generate an empathetic response.');
+      throw new Error('ಒಂದು ಸಹಾನುಭೂತಿಯ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.');
     }
     
     return {
@@ -53,7 +53,7 @@ export async function getAiResponse(formData: FormData): Promise<AIResponse> {
   } catch (e) {
     console.error('AI action error:', e);
     return {
-      error: 'An error occurred while generating a response. Please try again.',
+      error: 'ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ರಚಿಸುವಾಗ ದೋಷ ಕಂಡುಬಂದಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     };
   }
 }

@@ -21,7 +21,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/t
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" size="icon" disabled={pending} className="shrink-0 rounded-full" aria-label="Send message">
+    <Button type="submit" size="icon" disabled={pending} className="shrink-0 rounded-full" aria-label="ಸಂದೇಶ ಕಳುಹಿಸಿ">
       {pending ? <Loader2 className="h-5 w-5 animate-spin" /> : <SendHorizonal className="h-5 w-5" />}
     </Button>
   );
@@ -79,7 +79,7 @@ export function ChatInterface() {
       if (result.error) {
         toast({
           variant: 'destructive',
-          title: 'An error occurred',
+          title: 'ಒಂದು ದೋಷ ಕಂಡುಬಂದಿದೆ',
           description: result.error,
         });
         setMessages(prev => prev.filter(m => m.id !== newOptimisticMessage.id)); // Remove optimistic message on error
@@ -106,21 +106,21 @@ export function ChatInterface() {
     <TooltipProvider>
       <Card className="w-full max-w-2xl h-[90dvh] max-h-[800px] flex flex-col shadow-2xl shadow-primary/10">
         <CardHeader className="border-b">
-          <CardTitle className="font-headline text-2xl">SPR AI Friend</CardTitle>
-          <CardDescription>An empathetic AI friend who speaks Kannada</CardDescription>
+          <CardTitle className="font-headline text-2xl">ಎಸ್‌ಪಿಆರ್ ಎಐ ಗೆಳೆಯ</CardTitle>
+          <CardDescription>ಕನ್ನಡ ಮಾತನಾಡುವ ಒಬ್ಬ ಸಹಾನುಭೂತಿಯುಳ್ಳ ಎಐ ಗೆಳೆಯ</CardDescription>
           <div className="pt-4">
-            <Label className="text-sm font-medium">Choose a persona</Label>
+            <Label className="text-sm font-medium">ಒಂದು ವ್ಯಕ್ತಿತ್ವವನ್ನು ಆರಿಸಿ</Label>
             <RadioGroup defaultValue="Rishi" value={persona} onValueChange={(v: Persona) => setPersona(v)} className="flex items-center gap-4 pt-2">
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="Rishi" id="rishi" />
                 <Label htmlFor="rishi" className="flex items-center gap-2 cursor-pointer">
-                  <UserCircle className="text-primary" /> Rishi
+                  <UserCircle className="text-primary" /> ರಿಷಿ
                 </Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="Anu" id="anu" />
                 <Label htmlFor="anu" className="flex items-center gap-2 cursor-pointer">
-                  <UserCircle className="text-accent" /> Anu
+                  <UserCircle className="text-accent" /> ಅನು
                 </Label>
               </div>
             </RadioGroup>
@@ -132,8 +132,8 @@ export function ChatInterface() {
               {messages.length === 0 && (
                  <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground pt-20">
                     <Heart size={48} className="mb-4 text-destructive/50 fill-destructive/20 animate-pulse" />
-                    <p className="text-lg font-medium">Your empathetic journey starts here.</p>
-                    <p>Select a persona and say hello!</p>
+                    <p className="text-lg font-medium">ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</p>
+                    <p>ಒಂದು ವ್ಯಕ್ತಿತ್ವವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಹಲೋ ಹೇಳಿ!</p>
                  </div>
               )}
               {messages.map(message => (
@@ -153,7 +153,7 @@ export function ChatInterface() {
                            <Badge variant="secondary" className="mt-2 capitalize cursor-default">{message.emotion}</Badge>
                         </TooltipTrigger>
                         <TooltipContent>
-                           <p>Detected Emotion</p>
+                           <p>ಪತ್ತೆಯಾದ ಭಾವನೆ</p>
                         </TooltipContent>
                      </Tooltip>
                     )}
@@ -176,7 +176,7 @@ export function ChatInterface() {
             <input type="hidden" name="persona" value={persona} />
             <Textarea
               name="userInput"
-              placeholder="Type your message in English or Kannada..."
+              placeholder="ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ..."
               className="flex-1 resize-none min-h-[40px] max-h-32 bg-input rounded-2xl border-0 focus-visible:ring-2 focus-visible:ring-ring"
               onKeyDown={handleKeyDown}
               ref={textAreaRef}
