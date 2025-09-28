@@ -126,14 +126,14 @@ export function ChatInterface() {
             </RadioGroup>
           </div>
         </CardHeader>
-        <CardContent className="flex-1 overflow-hidden p-0">
+        <CardContent className="flex-1 overflow-hidden p-0 bg-white">
           <ScrollArea className="h-full" ref={scrollAreaRef}>
             <div className="p-4 space-y-6">
               {messages.length === 0 && (
-                 <div className="flex flex-col items-center justify-center h-full text-center text-foreground pt-20">
+                 <div className="flex flex-col items-center justify-center h-full text-center text-foreground-lighter pt-20">
                     <Heart size={48} className="mb-4 text-red-500 fill-red-500 animate-pulse" />
-                    <p className="text-lg font-medium">ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</p>
-                    <p>ಒಬ್ಬ ಸ್ನೇಹಿತನನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಹಲೋ ಹೇಳಿ!</p>
+                    <p className="text-lg font-medium text-foreground">ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</p>
+                    <p className="text-foreground">ಒಬ್ಬ ಸ್ನೇಹಿತನನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಹಲೋ ಹೇಳಿ!</p>
                  </div>
               )}
               {messages.map(message => (
