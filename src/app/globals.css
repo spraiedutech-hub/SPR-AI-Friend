@@ -70,6 +70,9 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background: linear-gradient(-45deg, hsl(var(--background)), hsl(var(--secondary)), hsl(var(--background)), hsl(var(--accent)));
+    background-size: 400% 400%;
+    @apply animate-background-pan;
   }
 }
