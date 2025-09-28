@@ -121,6 +121,17 @@ export default {
           '50%': { backgroundPosition: '100% 50%' },
           '100%': { backgroundPosition: '0% 50%' },
         },
+        'rotate-y': {
+          '0%': {
+            transform: 'rotateY(0deg)'
+          },
+          '50%': {
+            transform: 'rotateY(180deg)'
+          },
+          '100%': {
+            transform: 'rotateY(0deg)'
+          }
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -129,6 +140,7 @@ export default {
         'fade-in-slow': 'fade-in-slow 1s ease-out',
         'title-fade-in': 'title-fade-in 2s ease-out',
         'background-pan': 'background-pan 15s ease infinite',
+        'rotate-y': 'rotate-y 3s ease-in-out infinite',
       },
     },
   },

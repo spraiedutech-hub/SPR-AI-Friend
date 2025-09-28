@@ -133,9 +133,9 @@ export function SplashScreen({ isVisible }: SplashScreenProps) {
       )}
     >
        <div id="particles-js" className="absolute inset-0" style={{ background: 'linear-gradient(-45deg, hsl(var(--background)), hsl(var(--secondary)), hsl(var(--background)), hsl(var(--accent)))', backgroundSize: '400% 400%' }} />
-       <div className="z-10 text-center">
+       <div className="z-10 text-center [perspective:1000px]">
         <Heart className="mx-auto h-24 w-24 text-red-500 fill-red-500 mb-6 animate-pulse" />
-        <h1 className="text-6xl font-bold font-headline tracking-tight text-white animate-title-fade-in">
+        <h1 className="text-6xl font-bold font-headline tracking-tight text-white animate-rotate-y">
           SPR AI
         </h1>
       </div>
