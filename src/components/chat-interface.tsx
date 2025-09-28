@@ -170,10 +170,10 @@ export function ChatInterface({ conversation, onNewMessage, onNewConversation }:
           <ScrollArea className="h-full" ref={scrollAreaRef}>
             <div className="p-4 space-y-6">
               {messages.length === 0 && (
-                 <div className="flex flex-col items-center justify-center h-full text-center pt-20">
-                    <Heart size={48} className="mb-4 text-red-500 fill-red-500 animate-pulse" />
-                    <p className="text-lg font-medium text-blue-900">ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</p>
-                    <p className="text-blue-900">ಒಬ್ಬ ಸ್ನೇಹಿತನನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಹಲೋ ಹೇಳಿ!</p>
+                 <div className="flex flex-col items-center justify-center h-full text-center pt-20 text-foreground">
+                    <Heart size={48} className="mb-4 text-primary fill-primary animate-pulse" />
+                    <p className="text-lg font-medium">ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</p>
+                    <p>ಒಬ್ಬ ಸ್ನೇಹಿತನನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಹಲೋ ಹೇಳಿ!</p>
                  </div>
               )}
               {messages.map(message => (
@@ -185,7 +185,18 @@ export function ChatInterface({ conversation, onNewMessage, onNewConversation }:
                       </AvatarFallback>
                     </Avatar>
                   )}
-                  <div className={cn('max-w-[75%] rounded-2xl p-3 text-sm whitespace-pre-wrap', message.role === 'user' ? 'bg-primary text-primary-foreground rounded-br-none' : 'bg-card-foreground/5 text-blue-900 rounded-bl-none')}>
+                  <div
+                    className={cn(
+                      'max-w-[75%] rounded-2xl p-3 text-sm whitespace-pre-wrap',
+                      message.role === 'user'
+                        ? 'bg-primary text-primary-foreground rounded-br-none'
+                        : 'rounded-bl-none',
+                      message.role === 'assistant' &&
+                        (persona === 'Rishi'
+                          ? 'bg-card-foreground/5 text-foreground'
+                          : 'bg-accent/10 text-foreground')
+                    )}
+                  >
                     <p>{message.content}</p>
                     {message.role === 'assistant' && message.emotion && (
                       <Tooltip>
