@@ -6,3 +6,10 @@ export type Message = {
   content: string;
   emotion?: string;
 };
+
+export type Conversation = {
+  id: string;
+  title: string;
+  messages: Message[];
+  createdAt: number;
+};

@@ -1,14 +1,15 @@
+
 'use client';
 
 import { useState, useRef, useEffect, useTransition } from 'react';
 import { useFormStatus } from 'react-dom';
 import { getAiResponse } from '@/app/actions';
-import type { Message, Persona } from '@/lib/types';
+import type { Message, Persona, Conversation } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
-import { Bot, Heart, Loader2, SendHorizonal, User, UserCircle } from 'lucide-react';
+import { Heart, Loader2, SendHorizonal, User, UserCircle } from 'lucide-react';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -44,8 +45,14 @@ function TypingIndicator() {
   );
 }
 
-export function ChatInterface() {
-  const [messages, setMessages] = useState<Message[]>([]);
+interface ChatInterfaceProps {
+    conversation: Conversation | null;
+    onNewMessage: (title: string) => void;
+    onNewConversation: () => void;
+}
+
+export function ChatInterface({ conversation, onNewMessage, onNewConversation }: ChatInterfaceProps) {
+  const [messages, setMessages] = useState<Message[]>(conversation?.messages || []);
   const [persona, setPersona] = useState<Persona>('Rishi');
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
@@ -62,7 +69,26 @@ export function ChatInterface() {
     }
   }, [messages]);
 
+  useEffect(() => {
+    if (conversation) {
+        const updatedConversation = {...conversation, messages: messages};
+        const storedConversations = JSON.parse(localStorage.getItem('chatHistory') || '[]');
+        const updatedConversations = storedConversations.map((c: Conversation) => c.id === conversation.id ? updatedConversation : c);
+        localStorage.setItem('chatHistory', JSON.stringify(updatedConversations));
+    }
+  }, [messages, conversation]);
+
   const handleFormSubmit = (formData: FormData) => {
+    if (!conversation) {
+        onNewConversation();
+        // We need to wait for the new conversation to be created and this component to re-render.
+        // A bit of a hack, but we can resubmit the form after a short delay.
+        setTimeout(() => {
+            formRef.current?.requestSubmit();
+        }, 100);
+        return;
+    }
+
     const userInput = formData.get('userInput') as string;
     if (!userInput.trim()) return;
 
@@ -73,6 +99,11 @@ export function ChatInterface() {
     };
     setMessages(prev => [...prev, newOptimisticMessage]);
     formRef.current?.reset();
+
+    if(messages.length === 0) {
+        const title = userInput.split(' ').slice(0,3).join(' ');
+        onNewMessage(title);
+    }
 
     startTransition(async () => {
       const result = await getAiResponse(formData);
@@ -90,7 +121,10 @@ export function ChatInterface() {
           content: result.chatbotResponse,
           emotion: result.emotion,
         };
-        setMessages(prev => [...prev, aiMessage]);
+        setMessages(prev => {
+            const newMessages = [...prev.filter(m => m.id !== newOptimisticMessage.id), newOptimisticMessage, aiMessage];
+            return newMessages;
+        });
       }
     });
   };
@@ -104,7 +138,7 @@ export function ChatInterface() {
 
   return (
     <TooltipProvider>
-      <Card className="w-full max-w-2xl h-[90dvh] max-h-[800px] flex flex-col shadow-2xl shadow-primary/10">
+      <Card className="w-full h-full max-h-[800px] flex flex-col shadow-2xl shadow-primary/10">
         <CardHeader className="border-b">
           <CardTitle className="font-headline text-2xl">SPR ನಿಮ್ಮ FRIEND</CardTitle>
           <CardDescription>ನನ್ನೊಂದಿಗೆ ಮಾತನಾಡಿ</CardDescription>
