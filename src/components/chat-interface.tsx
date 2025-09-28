@@ -32,7 +32,7 @@ function TypingIndicator() {
     <div className="flex items-center gap-2 p-4 animate-fade-in">
       <Avatar className="h-9 w-9">
         <AvatarFallback>
-          <Bot className="h-5 w-5" />
+          <Heart className="h-5 w-5" />
         </AvatarFallback>
       </Avatar>
       <div className="flex items-center gap-1">
@@ -132,8 +132,8 @@ export function ChatInterface() {
               {messages.length === 0 && (
                  <div className="flex flex-col items-center justify-center h-full text-center text-foreground-lighter pt-20">
                     <Heart size={48} className="mb-4 text-red-500 fill-red-500 animate-pulse" />
-                    <p className="text-lg font-medium text-primary">ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</p>
-                    <p className="text-primary">ಒಬ್ಬ ಸ್ನೇಹಿತನನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಹಲೋ ಹೇಳಿ!</p>
+                    <p className="text-lg font-medium text-blue-900">ನಿಮ್ಮ ಸಹಾನುಭೂತಿಯ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</p>
+                    <p className="text-blue-900">ಒಬ್ಬ ಸ್ನೇಹಿತನನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಹಲೋ ಹೇಳಿ!</p>
                  </div>
               )}
               {messages.map(message => (
@@ -141,7 +141,7 @@ export function ChatInterface() {
                   {message.role === 'assistant' && (
                     <Avatar className="h-9 w-9">
                       <AvatarFallback className={cn(persona === 'Anu' && 'bg-accent/20 text-accent')}>
-                        <Bot className="h-5 w-5" />
+                        <Heart className="h-5 w-5" />
                       </AvatarFallback>
                     </Avatar>
                   )}
