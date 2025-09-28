@@ -1,0 +1,190 @@
+'use client';
+
+import { useState, useRef, useEffect, useTransition } from 'react';
+import { useFormStatus } from 'react-dom';
+import { getAiResponse } from '@/app/actions';
+import type { Message, Persona } from '@/lib/types';
+import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
+import { Bot, Loader2, SendHorizonal, User, UserCircle } from 'lucide-react';
+
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Textarea } from '@/components/ui/textarea';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" size="icon" disabled={pending} className="shrink-0 rounded-full" aria-label="Send message">
+      {pending ? <Loader2 className="h-5 w-5 animate-spin" /> : <SendHorizonal className="h-5 w-5" />}
+    </Button>
+  );
+}
+
+function TypingIndicator() {
+  return (
+    <div className="flex items-center gap-2 p-4 animate-fade-in">
+      <Avatar className="h-9 w-9">
+        <AvatarFallback>
+          <Bot className="h-5 w-5" />
+        </AvatarFallback>
+      </Avatar>
+      <div className="flex items-center gap-1">
+        <span className="h-2 w-2 animate-bounce rounded-full bg-muted-foreground [animation-delay:-0.3s]" />
+        <span className="h-2 w-2 animate-bounce rounded-full bg-muted-foreground [animation-delay:-0.15s]" />
+        <span className="h-2 w-2 animate-bounce rounded-full bg-muted-foreground" />
+      </div>
+    </div>
+  );
+}
+
+export function ChatInterface() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [persona, setPersona] = useState<Persona>('Rishi');
+  const [isPending, startTransition] = useTransition();
+  const { toast } = useToast();
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const textAreaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+      scrollAreaRef.current.scrollTo({
+        top: scrollAreaRef.current.scrollHeight,
+        behavior: 'smooth',
+      });
+    }
+  }, [messages]);
+
+  const handleFormSubmit = (formData: FormData) => {
+    const userInput = formData.get('userInput') as string;
+    if (!userInput.trim()) return;
+
+    const newOptimisticMessage: Message = {
+      id: crypto.randomUUID(),
+      role: 'user',
+      content: userInput,
+    };
+    setMessages(prev => [...prev, newOptimisticMessage]);
+    formRef.current?.reset();
+
+    startTransition(async () => {
+      const result = await getAiResponse(formData);
+      if (result.error) {
+        toast({
+          variant: 'destructive',
+          title: 'An error occurred',
+          description: result.error,
+        });
+        setMessages(prev => prev.filter(m => m.id !== newOptimisticMessage.id)); // Remove optimistic message on error
+      } else if (result.chatbotResponse) {
+        const aiMessage: Message = {
+          id: crypto.randomUUID(),
+          role: 'assistant',
+          content: result.chatbotResponse,
+          emotion: result.emotion,
+        };
+        setMessages(prev => [...prev, aiMessage]);
+      }
+    });
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      formRef.current?.requestSubmit();
+    }
+  };
+
+  return (
+    <TooltipProvider>
+      <Card className="w-full max-w-2xl h-[90dvh] max-h-[800px] flex flex-col shadow-2xl shadow-primary/10">
+        <CardHeader className="border-b">
+          <CardTitle className="font-headline text-2xl">SPR AI Friend</CardTitle>
+          <CardDescription>An empathetic AI friend who speaks Kannada</CardDescription>
+          <div className="pt-4">
+            <Label className="text-sm font-medium">Choose a persona</Label>
+            <RadioGroup defaultValue="Rishi" value={persona} onValueChange={(v: Persona) => setPersona(v)} className="flex items-center gap-4 pt-2">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="Rishi" id="rishi" />
+                <Label htmlFor="rishi" className="flex items-center gap-2 cursor-pointer">
+                  <UserCircle className="text-primary" /> Rishi
+                </Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="Anu" id="anu" />
+                <Label htmlFor="anu" className="flex items-center gap-2 cursor-pointer">
+                  <UserCircle className="text-accent" /> Anu
+                </Label>
+              </div>
+            </RadioGroup>
+          </div>
+        </CardHeader>
+        <CardContent className="flex-1 overflow-hidden p-0">
+          <ScrollArea className="h-full" ref={scrollAreaRef}>
+            <div className="p-4 space-y-6">
+              {messages.length === 0 && (
+                 <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground pt-20">
+                    <Bot size={48} className="mb-4 text-primary/50" />
+                    <p className="text-lg font-medium">Your empathetic journey starts here.</p>
+                    <p>Select a persona and say hello!</p>
+                 </div>
+              )}
+              {messages.map(message => (
+                <div key={message.id} className={cn('flex gap-3 animate-fade-in', message.role === 'user' ? 'justify-end' : 'justify-start')}>
+                  {message.role === 'assistant' && (
+                    <Avatar className="h-9 w-9">
+                      <AvatarFallback className={cn(persona === 'Anu' && 'bg-accent/20 text-accent')}>
+                        <Bot className="h-5 w-5" />
+                      </AvatarFallback>
+                    </Avatar>
+                  )}
+                  <div className={cn('max-w-[75%] rounded-2xl p-3 text-sm whitespace-pre-wrap', message.role === 'user' ? 'bg-primary text-primary-foreground rounded-br-none' : 'bg-card-foreground/5 text-card-foreground rounded-bl-none')}>
+                    <p>{message.content}</p>
+                    {message.role === 'assistant' && message.emotion && (
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                           <Badge variant="secondary" className="mt-2 capitalize cursor-default">{message.emotion}</Badge>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                           <p>Detected Emotion</p>
+                        </TooltipContent>
+                     </Tooltip>
+                    )}
+                  </div>
+                   {message.role === 'user' && (
+                    <Avatar className="h-9 w-9">
+                      <AvatarFallback>
+                        <User className="h-5 w-5" />
+                      </AvatarFallback>
+                    </Avatar>
+                  )}
+                </div>
+              ))}
+              {isPending && <TypingIndicator />}
+            </div>
+          </ScrollArea>
+        </CardContent>
+        <CardFooter className="p-4 border-t">
+          <form action={handleFormSubmit} ref={formRef} className="flex w-full items-start gap-2">
+            <input type="hidden" name="persona" value={persona} />
+            <Textarea
+              name="userInput"
+              placeholder="Type your message in English or Kannada..."
+              className="flex-1 resize-none min-h-[40px] max-h-32 bg-input rounded-2xl border-0 focus-visible:ring-2 focus-visible:ring-ring"
+              onKeyDown={handleKeyDown}
+              ref={textAreaRef}
+            />
+            <SubmitButton />
+          </form>
+        </CardFooter>
+      </Card>
+    </TooltipProvider>
+  );
+}
