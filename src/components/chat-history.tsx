@@ -206,7 +206,7 @@ function HistorySidebar({ initialPersona }: { initialPersona: Persona }) {
             <Button variant="ghost" onClick={() => router.push('/')} className="gap-2">
                 <ArrowLeft /> Back
             </Button>
-          <SidebarTrigger />
+          <SidebarTrigger className="hidden md:flex" />
         </SidebarHeader>
         <SidebarContent className="p-2">
             <SidebarMenu>

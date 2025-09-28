@@ -18,6 +18,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Textarea } from '@/components/ui/textarea';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { SidebarTrigger } from './ui/sidebar';
 
 
 function SubmitButton() {
@@ -199,6 +200,7 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
         </div>
         <CardHeader className="border-b">
           <div className="flex items-center gap-4">
+              <SidebarTrigger className="md:hidden" />
               {selectedAvatar && (
                 <Image
                   src={selectedAvatar.imageUrl}
