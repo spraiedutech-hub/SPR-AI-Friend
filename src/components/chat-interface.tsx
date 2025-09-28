@@ -7,17 +7,18 @@ import { getAiResponse } from '@/app/actions';
 import type { Message, Persona, Conversation } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
-import { Heart, Loader2, SendHorizonal, User, UserCircle } from 'lucide-react';
+import { Heart, Loader2, SendHorizonal, User } from 'lucide-react';
+import Image from 'next/image';
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Textarea } from '@/components/ui/textarea';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -61,6 +62,9 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
   const formRef = useRef<HTMLFormElement>(null);
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
   
+  const rishiAvatar = PlaceHolderImages.find(img => img.id === 'rishi-avatar');
+  const anuAvatar = PlaceHolderImages.find(img => img.id === 'anu-avatar');
+
   useEffect(() => {
     if (conversation) {
       setMessages(conversation.messages);
@@ -165,6 +169,9 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
     );
   }
 
+  const selectedAvatar = persona === 'Rishi' ? rishiAvatar : anuAvatar;
+  const selectedName = persona === 'Rishi' ? 'ರಿಷಿ' : 'ಅನು';
+
   return (
     <TooltipProvider>
       <Card className="w-full h-full max-h-[800px] flex flex-col shadow-2xl shadow-primary/10 relative overflow-hidden">
@@ -172,27 +179,23 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
           <Heart className="h-8 w-8 animate-pulse" fill="currentColor" />
         </div>
         <CardHeader className="border-b">
-          <CardTitle className="font-headline text-2xl flex items-center gap-2">
-            <Heart className="text-primary h-6 w-6" />
-            SPR ನಿಮ್ಮ FRIEND
-          </CardTitle>
-          <CardDescription>ನಿಮ್ಮ ಸುಖ ದುಃಖ ಹಂಚಿಕೊಳ್ಳಲು ನಾನಿದ್ದೇನೆ</CardDescription>
-          <div className="pt-4 border p-4 rounded-lg mt-4 animate-pulse border-primary/50">
-            <Label className="text-sm font-medium">Your friends</Label>
-            <RadioGroup value={persona} onValueChange={handlePersonaChange} className="flex items-center gap-4 pt-2">
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="Rishi" id="rishi" />
-                <Label htmlFor="rishi" className="flex items-center gap-2 cursor-pointer">
-                  <UserCircle className="text-primary" /> ರಿಷಿ
-                </Label>
+          <div className="flex items-center gap-4">
+              {selectedAvatar && (
+                <Image
+                  src={selectedAvatar.imageUrl}
+                  alt={selectedAvatar.description}
+                  width={64}
+                  height={64}
+                  data-ai-hint={selectedAvatar.imageHint}
+                  className="h-16 w-16 rounded-full object-cover"
+                />
+              )}
+              <div>
+                <CardTitle className="font-headline text-2xl flex items-center gap-2">
+                   {selectedName}
+                </CardTitle>
+                <CardDescription>ನಿಮ್ಮ ಸುಖ ದುಃಖ ಹಂಚಿಕೊಳ್ಳಲು ನಾನಿದ್ದೇನೆ</CardDescription>
               </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="Anu" id="anu" />
-                <Label htmlFor="anu" className="flex items-center gap-2 cursor-pointer text-accent">
-                  <UserCircle className="text-accent" /> ಅನು
-                </Label>
-              </div>
-            </RadioGroup>
           </div>
         </CardHeader>
         <CardContent className="flex-1 overflow-hidden p-0 bg-white/80">
@@ -268,3 +271,5 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
     </TooltipProvider>
   );
 }
+
+    
