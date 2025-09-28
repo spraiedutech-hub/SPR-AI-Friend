@@ -191,7 +191,7 @@ export function ChatInterface({ conversation, onUpdateConversation, onNewConvers
                 />
               )}
               <div>
-                 <CardTitle className="text-sm font-bold text-primary border border-primary/50 p-1 rounded-md animate-pulse">SPR AI</CardTitle>
+                 <CardTitle className="text-sm font-bold text-primary border border-primary/50 p-1 rounded-md animate-pulse inline-block">SPR AI</CardTitle>
                 <CardTitle className="font-headline text-2xl flex items-center gap-2">
                    {selectedName}
                 </CardTitle>
