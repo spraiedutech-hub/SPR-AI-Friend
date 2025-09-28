@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "rishi-avatar",
+      "description": "Avatar for Rishi",
+      "imageUrl": "/rishi-avatar.png",
+      "imageHint": "indian man"
+    },
+    {
+      "id": "anu-avatar",
+      "description": "Avatar for Anu",
+      "imageUrl": "/anu-avatar.png",
+      "imageHint": "indian woman"
+    }
+  ]
 }
